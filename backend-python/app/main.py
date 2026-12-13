@@ -9,9 +9,9 @@ app.add_middleware(
         "https://vivo-estudos.vercel.app",
         "http://localhost:5173"
     ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 class OperationalRecord(BaseModel):
