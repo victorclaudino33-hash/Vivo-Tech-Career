@@ -12,9 +12,10 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://vivo-estudos.vercel.app",
-        "http://localhost:5173"
-    ],
+    "https://vivo-estudos.vercel.app",
+    "https://frontend-nine-blond-58.vercel.app",
+    "http://localhost:5173"
+],
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
