@@ -1,7 +1,13 @@
 from datetime import datetime, timezone
+
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddlewareI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+
+app = FastAPI(
+    title="Vivo Tech Career — Data & Automation API",
+    version="1.0.0"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -21,11 +27,27 @@ class OperationalRecord(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "python-analytics", "timestamp": datetime.now(timezone.utc).isoformat()}
+    return {
+        "status": "ok",
+        "service": "python-analytics",
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }
 
 @app.post("/api/v1/analytics/summary")
 def summarize(records: list[OperationalRecord]):
     total = len(records)
-    completed = sum(1 for item in records if item.status.lower() in {"concluido", "concluído", "completed"})
-    avg_duration = round(sum(item.duration_hours for item in records) / total, 2) if total else 0
-    return {"total_records": total, "completed_records": completed, "completion_rate": round(completed / total * 100, 2) if total else 0, "average_duration_hours": avg_duration}
+    completed = sum(
+        1 for item in records
+        if item.status.lower() in {"concluido", "concluído", "completed"}
+    )
+    avg_duration = (
+        round(sum(item.duration_hours for item in records) / total, 2)
+        if total else 0
+    )
+
+    return {
+        "total_records": total,
+        "completed_records": completed,
+        "completion_rate": round(completed / total * 100, 2) if total else 0,
+        "average_duration_hours": avg_duration
+    }
